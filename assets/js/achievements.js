@@ -221,6 +221,16 @@ export function buildAchievements(site) {
       ],
     },
     {
+      title: "Tradutoiro",
+      items: [
+        withFeminine(countGoal("tradutoiro-1", "Tradutor, traidor?", "Remata unha rolda do Tradutoiro.", () => eventCount("tradutoiro"), 1), "Tradutora, traidora?"),
+        countGoal("tradutoiro-10", "Intérprete de garda", "Remata 10 roldas do Tradutoiro.", () => eventCount("tradutoiro"), 10),
+        countGoal("tradutoiro-50", "Xa soño en galego", "Remata 50 roldas do Tradutoiro.", () => eventCount("tradutoiro"), 50),
+        countGoal("tradutoiro-perfecto", "Mellor ca un tradutor automático", "Acerta á primeira todas as frases dunha rolda do Tradutoiro.", () => eventCount("tradutoiroPerfecto"), 1),
+        withFeminine(countGoal("tradutoiro-perfecto-10", "Tradutor xurado", "Fai 10 roldas perfectas do Tradutoiro.", () => eventCount("tradutoiroPerfecto"), 10), "Tradutora xurada"),
+      ],
+    },
+    {
       title: "Toda a aplicación",
       items: [
         withFeminine(overall("total-25", "O mellor da miña casa (sen contar o can)", 25), "A mellor da miña casa (sen contar o can)"),

@@ -6,6 +6,8 @@ const KEY = "oparrulo.v2";
 const KEY_BEFORE_PROFILES = "oparrulo.v1";
 const DEVICE_KEY = "oparrulo.device";
 const PUSH_DELAY_MS = 1500;
+// While uploads fail, pending progress is tried again this often.
+const RETRY_MS = 30000;
 
 // `password` is the SHA-256 of the lowercase password. It only keeps players out of each
 // other's profiles by accident: the site has no server, so it can't stop anyone determined.
@@ -38,6 +40,9 @@ function load() {
 }
 
 const state = load();
+// Profiles with changes this device hasn't uploaded yet, and when they last changed. It is
+// saved with the progress, so it survives closing the page without a connection.
+state.pending ??= {};
 
 // Play time is counted per device and added up, so two devices never overwrite each other's.
 function deviceId() {
@@ -110,7 +115,26 @@ function setSyncFailed(value) {
   }
 }
 
+let retryTimer = null;
+const pushing = new Set();
+
+// Always grows, so an upload can tell whether anything changed while it was on its way.
+function markPending(id) {
+  state.pending[id] = Math.max(Date.now(), (state.pending[id] ?? 0) + 1);
+}
+
+function scheduleRetry() {
+  if (retryTimer !== null) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    uploadPending();
+  }, RETRY_MS);
+}
+
+// Returns whether the upload went through.
 async function push(id) {
+  const changedAt = state.pending[id];
+  pushing.add(id);
   try {
     const remote = await readRemote(id);
     // Merged only once the read is back, so it includes whatever changed while waiting.
@@ -118,10 +142,36 @@ async function push(id) {
     state.progress[id] = merged;
     saveLocally();
     await writeRemote(id, merged);
+    // A change made during the upload keeps the profile pending, for the next one.
+    if (state.pending[id] === changedAt) {
+      delete state.pending[id];
+      saveLocally();
+    }
     setSyncFailed(false);
+    return true;
   } catch (error) {
     console.warn("Non se puido sincronizar", error);
     setSyncFailed(true);
+    scheduleRetry();
+    return false;
+  } finally {
+    pushing.delete(id);
+  }
+}
+
+// Uploads every profile with changes made on this device that haven't reached the
+// database, such as those played without a connection, whichever profile is open now.
+export async function uploadPending() {
+  if (!syncEnabled) return;
+  for (const id of Object.keys(state.pending)) {
+    if (!PROFILES.some((profile) => profile.id === id)) {
+      delete state.pending[id];
+      continue;
+    }
+    // One already on its way, or about to go, needs no second upload.
+    if (pushing.has(id) || pushTimer?.id === id) continue;
+    // Still no connection: the retry tries them all again later.
+    if (!(await push(id))) return;
   }
 }
 
@@ -149,6 +199,7 @@ function schedulePush() {
 }
 
 function save() {
+  if (syncsActive()) markPending(state.active);
   saveLocally();
   onSaved();
   schedulePush();
@@ -163,9 +214,15 @@ export async function pullProgress() {
     const before = JSON.stringify(progressOf(id));
     const merged = mergeProgress(progressOf(id), remote);
     state.progress[id] = merged;
+    // This device has something the database lacks: it stays pending until uploaded.
+    if (JSON.stringify(merged) !== JSON.stringify(remote)) markPending(id);
     saveLocally();
     setSyncFailed(false);
-    if (JSON.stringify(merged) !== JSON.stringify(remote)) schedulePush();
+    // If another profile was opened meanwhile, this one goes up with the other pending ones.
+    if (state.pending[id]) {
+      if (state.active === id) schedulePush();
+      else uploadPending();
+    }
     if (JSON.stringify(merged) !== before && state.active === id) onProgressChange();
   } catch (error) {
     console.warn("Non se puido sincronizar", error);
@@ -176,12 +233,18 @@ export async function pullProgress() {
 export function startSync(callbacks) {
   ({ onProgressChange, onSyncChange, onSaved } = callbacks);
   if (!syncEnabled) return;
+  const catchUp = () => {
+    pullProgress();
+    uploadPending();
+  };
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") pushPendingNow();
-    else pullProgress();
+    else catchUp();
   });
   window.addEventListener("pagehide", pushPendingNow);
-  window.addEventListener("online", pullProgress);
+  window.addEventListener("online", catchUp);
+  // Whatever was left from a visit without a connection goes up as the site opens.
+  uploadPending();
 }
 
 export function isSyncFailing() {

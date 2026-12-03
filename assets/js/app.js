@@ -10,6 +10,7 @@ import { otherProfileView, profilePageView } from "./modes/profile.js";
 import { verbLessonView, verbsMode } from "./modes/verbs.js";
 import { collectionStudyView, collectionView } from "./modes/collection.js";
 import { reviewView } from "./modes/review.js";
+import { TRADUTOIRO_TITLE, tradutoiroView, unlockedSentences } from "./modes/tradutoiro.js";
 import { vocabularyLessonView, vocabularyMode } from "./modes/vocabulary.js";
 import { startPlayTimer } from "./playtime.js";
 import { activeProfile, bestScore, checkPassword, collectionSize, completedBy, crosswordState, GUEST, isSyncFailing, mistakeCount, PROFILES, pullProgress, refreshOtherProfiles, selectProfile, startSync } from "./store.js";
@@ -136,6 +137,13 @@ function homeView(site) {
         el("h2", {}, DUBIDOIRO_TITLE),
         el("p", {}, "Neveira ou nevera? Lavadora ou lavadoira? Escolle se a palabra leva «i» ou non."),
         el("span", { class: "count" }, `${site.dubidoiro.length} palabras, 20 por rolda`)
+      ),
+      el(
+        "a",
+        { class: "mode-card", href: "#/tradutoiro" },
+        el("h2", {}, TRADUTOIRO_TITLE),
+        el("p", {}, "Traduce ao galego frases enteiras, escribíndoas ti, coas palabras que xa aprendiches."),
+        el("span", { class: "count" }, `${unlockedSentences(site.tradutoiro).length} de ${site.tradutoiro.length} frases desbloqueadas`)
       ),
       activeProfile().guest ? null : el(
         "a",
@@ -308,7 +316,7 @@ function pullWithLimit() {
 // Lessons in progress, typed searches and passwords keep their state, so only other pages are redrawn.
 function isSafeToRedraw() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  return parts.length <= 1 && !["repaso", "exame", "dubidoiro", "palabreiro", "palabras-do-dia", "perfil", "cambiar-perfil"].includes(parts[0]);
+  return parts.length <= 1 && !["repaso", "exame", "dubidoiro", "tradutoiro", "palabreiro", "palabras-do-dia", "perfil", "cambiar-perfil"].includes(parts[0]);
 }
 
 function updatePanels(site) {
@@ -363,6 +371,7 @@ function route(site, parts) {
   if (section === "exame") return examView(site);
   // "dudoiro" is the address it had before it was renamed.
   if (section === "dubidoiro" || section === "dudoiro") return dubidoiroView(site.dubidoiro);
+  if (section === "tradutoiro") return tradutoiroView(site.tradutoiro);
   if (section === "palabreiro" && first === "nova") return palabreiroNewView();
   if (section === "palabreiro") return first ? palabreiroGameView(first) : palabreiroListView();
   if (section === "palabras-do-dia") return dailyListView(site.daily);
@@ -405,8 +414,8 @@ function render(site) {
 async function main() {
   showSplash();
   try {
-    const [vocabulary, verbData, grammar, crosswords, daily, dubidoiro] = await Promise.all(
-      ["vocabulary", "verbs", "grammar", "crosswords", "daily", "dubidoiro"].map(fetchJson)
+    const [vocabulary, verbData, grammar, crosswords, daily, dubidoiro, tradutoiro] = await Promise.all(
+      ["vocabulary", "verbs", "grammar", "crosswords", "daily", "dubidoiro", "tradutoiro"].map(fetchJson)
     );
     const site = {
       vocabulary: vocabularyMode(vocabulary),
@@ -416,6 +425,7 @@ async function main() {
       crosswords,
       daily,
       dubidoiro,
+      tradutoiro,
     };
     const lessonKeys = [site.vocabulary, site.verbs, site.grammar].flatMap(lessonKeysOf);
     const crosswordIds = crosswords.map((puzzle) => puzzle.id);

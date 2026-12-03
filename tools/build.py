@@ -516,6 +516,47 @@ def build_dubidoiro():
     return words
 
 
+# Tradutoiro --------------------------------------------------------------------
+
+def build_tradutoiro(vocabulary):
+    """Returns [{lesson, es, gl}]: a Spanish sentence, its valid Galician translations and the
+    address of the vocabulary lesson whose words it uses, which unlocks it."""
+    lessons = {
+        (theme["title"], lesson["title"]): f"vocabulario/{theme['id']}/{lesson['id']}"
+        for theme in vocabulary
+        for lesson in theme["lessons"]
+    }
+    sentences, theme, key = [], None, None
+    for number, line in lines_of(CONTENT / "tradutoiro.txt"):
+        where = f"tradutoiro.txt:{number}"
+        if line.startswith("## "):
+            if theme is None:
+                raise ContentError(f"{where}: lección antes de cualquier tema")
+            key = lessons.get((theme, line[3:].strip()))
+            if key is None:
+                raise ContentError(f"{where}: no hay ninguna lección «{line[3:].strip()}» en el tema «{theme}» del vocabulario")
+            continue
+        if line.startswith("# "):
+            theme, key = line[2:].strip(), None
+            continue
+        if key is None:
+            raise ContentError(f"{where}: frase fuera de una lección")
+        if line.count(" = ") != 1:
+            raise ContentError(f"{where}: se esperaba «castellano = gallego | otra traducción»")
+        es, gl = line.split(" = ")
+        options = [option.strip() for option in gl.split("|")]
+        if not es.strip() or not all(options):
+            raise ContentError(f"{where}: falta la frase o una traducción")
+        # The site shows them as they are, without adding a full stop.
+        if any(text[-1] not in ".?!" for text in [es.strip(), *options]):
+            raise ContentError(f"{where}: cada frase y traducción debe acabar en «.», «?» o «!»")
+        sentences.append({"lesson": key, "es": es.strip(), "gl": options})
+    repeated = {s["es"] for s in sentences if [other["es"] for other in sentences].count(s["es"]) > 1}
+    if repeated:
+        raise ContentError(f"tradutoiro.txt: frase repetida {sorted(repeated)}")
+    return sentences
+
+
 # Output ----------------------------------------------------------------------
 
 def write(name, value):
@@ -531,6 +572,7 @@ def main():
     crosswords = build_crosswords()
     daily = build_daily()
     dubidoiro = build_dubidoiro()
+    tradutoiro = build_tradutoiro(vocabulary)
     for puzzle in crosswords:
         check_crossword(puzzle)
 
@@ -540,6 +582,7 @@ def main():
     write("crosswords.json", crosswords)
     write("daily.json", daily)
     write("dubidoiro.json", dubidoiro)
+    write("tradutoiro.json", tradutoiro)
 
     words = sum(len(lesson["words"]) for theme in vocabulary for lesson in theme["lessons"])
     print(f"Vocabulario: {len(vocabulary)} temas, "
@@ -554,6 +597,9 @@ def main():
     print(f"Dubidoiro: {sum(word['gl'].count('i') > word['trap'].count('i') for word in dubidoiro)} con «i», "
           f"{sum(word['gl'].count('i') < word['trap'].count('i') for word in dubidoiro)} sin ella")
     print(f"Palabra del día: {len(daily['words'])} palabras, {len(daily['expressions'])} expresiones")
+    covered = len({sentence["lesson"] for sentence in tradutoiro})
+    print(f"Tradutoiro: {len(tradutoiro)} frases en {covered} de "
+          f"{sum(len(theme['lessons']) for theme in vocabulary)} lecciones de vocabulario")
 
 
 if __name__ == "__main__":

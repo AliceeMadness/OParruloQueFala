@@ -1,0 +1,443 @@
+// Tradutoiro: frases para traducir del castellano al gallego escribiéndolas enteras.
+// Van bajo «# Tema» y «## Lección», con los mismos nombres que en content/vocabulary/, y usan
+// las palabras de esa lección: solo salen cuando el jugador ya hizo la lección.
+// Cada línea: «frase en castellano = traducción | otra traducción válida | ...».
+// Mayúsculas, signos de puntuación y espacios no cuentan al corregir.
+
+# Primeiras palabras
+## Saúdos e cortesía
+Buenos días, ¿qué tal? = Bos días, que tal?
+Muchas gracias por todo. = Moitas grazas por todo.
+Hasta mañana, y buenas noches. = Ata mañá, e boas noites.
+
+## Quen son
+Ella es mi amiga. = Ela é a miña amiga.
+¿Cuál es tu nombre? = Cal é o teu nome?
+Nosotros somos de Lugo. = Nós somos de Lugo. | Somos de Lugo.
+
+## Palabras para preguntar
+¿Dónde vives? = Onde vives?
+¿Con quién vas al cine? = Con quen vas ao cine?
+¿Por qué no vienes? = Por que non vés?
+
+## Palabras pequenas
+Yo también quiero más. = Eu tamén quero máis. | Tamén quero máis.
+Ahora no, después. = Agora non, despois.
+Aquí hay muy poco. = Aquí hai moi pouco.
+
+# Números
+## Do un ao vinte
+Tengo dos hermanas. = Teño dúas irmás.
+Mi hijo tiene doce años. = O meu fillo ten doce anos.
+Son las cinco y diez. = Son as cinco e dez.
+
+## Decenas e centenas
+Mi abuelo tiene noventa años. = O meu avó ten noventa anos.
+El libro cuesta veinte euros. = O libro custa vinte euros.
+En la ciudad viven cien mil personas. = Na cidade viven cen mil persoas.
+
+## Orde e cantidade
+Vivo en el tercer piso. = Vivo no terceiro piso.
+Quiero una docena de huevos. = Quero unha ducia de ovos.
+Es la primera vez. = É a primeira vez.
+
+# Cores
+## As cores básicas
+La casa es blanca y azul. = A casa é branca e azul.
+Tengo un coche rojo. = Teño un coche vermello.
+No me gusta el color gris. = Non me gusta a cor gris.
+
+## Máis matices
+Mi prima es pelirroja. = A miña curmá é roxa.
+Ella tiene el pelo rubio. = Ela ten o pelo louro.
+Prefiero el azul oscuro. = Prefiro o azul escuro.
+
+# O calendario
+## Os días da semana
+El lunes voy a la escuela. = O luns vou á escola.
+Ayer fue domingo. = Onte foi domingo.
+Este fin de semana no trabajo. = Esta fin de semana non traballo.
+
+## Os meses
+Mi cumpleaños es en marzo. = O meu aniversario é en marzo.
+En agosto hace mucho calor. = En agosto fai moita calor.
+El año tiene doce meses. = O ano ten doce meses.
+
+## Estacións e festas
+En invierno llueve mucho. = No inverno chove moito. | En inverno chove moito.
+¡Feliz Navidad! = Bo Nadal! | Feliz Nadal!
+Las vacaciones empiezan en verano. = As vacacións comezan no verán. | As vacacións empezan no verán. | As vacacións comezan en verán.
+
+## As horas
+Me levanto muy temprano. = Érgome moi cedo. | Levántome moi cedo.
+Todavía no es la hora. = Aínda non é a hora.
+Llego enseguida. = Chego axiña. | Xa chego.
+
+# A familia
+## A familia próxima
+Mi madre y mi padre viven en Vigo. = A miña nai e o meu pai viven en Vigo.
+El niño juega con su hermana. = O neno xoga coa súa irmá.
+Mi abuela tiene tres hijos. = A miña avoa ten tres fillos.
+
+## A familia extensa
+Mi primo vive en Ourense. = O meu curmán vive en Ourense.
+Mi tía tiene dos nietos. = A miña tía ten dous netos.
+Su novia es muy simpática. = A súa moza é moi simpática.
+
+## Lazos e etapas da vida
+La boda es en junio. = A voda é en xuño.
+Mi padrino está casado. = O meu padriño está casado.
+Pasé la infancia en una aldea. = Pasei a infancia nunha aldea.
+
+# A casa
+## Os cuartos
+La cocina está al lado del salón. = A cociña está ao lado do salón.
+Abre la ventana, por favor. = Abre a fiestra, por favor. | Abre a ventá, por favor.
+Mi habitación es pequeña. = O meu cuarto é pequeno.
+
+## Os mobles
+El libro está en la mesa. = O libro está na mesa. | O libro está enriba da mesa.
+Necesito una silla más. = Necesito unha cadeira máis.
+La almohada está encima de la cama. = A almofada está enriba da cama.
+
+## O baño e a limpeza
+Me ducho por la mañana. = Dúchome pola mañá.
+¿Dónde está la toalla? = Onde está a toalla?
+Tira la basura, por favor. = Tira o lixo, por favor.
+
+## Na cociña
+La leche está en la nevera. = O leite está na neveira.
+Necesito un cuchillo y un tenedor. = Necesito un coitelo e un garfo.
+Pon los platos en el lavavajillas. = Pon os pratos no lavalouza.
+
+## A casa por fóra e as súas partes
+No encuentro la llave. = Non atopo a chave. | Non encontro a chave.
+Mi vecina tiene un patio muy grande. = A miña veciña ten un patio moi grande.
+El alquiler es muy caro. = O alugueiro é moi caro.
+
+# Comida e bebida
+## Comida básica
+Quiero pan con queso. = Quero pan con queixo.
+El agua está fría. = A auga está fría.
+No como carne ni pescado. = Non como carne nin peixe.
+
+## As comidas do día
+La cena está caliente. = A cea está quente.
+Tengo mucha hambre. = Teño moita fame.
+La cuenta, por favor. = A conta, por favor.
+
+## As froitas
+Me gustan mucho las fresas. = Gústanme moito os amorodos.
+Compra manzanas y naranjas. = Compra mazás e laranxas. | Merca mazás e laranxas.
+Las castañas están muy ricas. = As castañas están moi ricas.
+
+## As verduras
+Hago una ensalada de tomate y lechuga. = Fago unha ensalada de tomate e leituga.
+No me gusta la cebolla. = Non me gusta a cebola.
+El caldo lleva grelos y patatas. = O caldo leva grelos e patacas.
+
+## As bebidas
+Un café con leche, por favor. = Un café con leite, por favor.
+Prefiero el vino tinto. = Prefiro o viño tinto.
+¿Quieres hielo en el zumo? = Queres xeo no zume?
+
+## Cociñar
+La empanada lleva harina y aceite. = A empanada leva fariña e aceite.
+Esta receta es muy fácil. = Esta receita é moi doada. | Esta receita é moi fácil.
+El pescado está crudo. = O peixe está cru.
+
+# Os animais
+## Mascotas e granxa
+Mi perro duerme con el gato. = O meu can dorme co gato.
+Las vacas comen hierba. = As vacas comen herba.
+En la granja hay gallinas y conejos. = Na granxa hai galiñas e coellos.
+
+## Animais salvaxes
+El zorro vive en el bosque. = O raposo vive no bosque.
+El oso es muy fuerte. = O oso é moi forte.
+Vi una ardilla en el árbol. = Vin un esquío na árbore.
+
+## As aves
+La gaviota vuela sobre el mar. = A gaivota voa sobre o mar. | A gaivota voa por riba do mar.
+El pájaro está en el nido. = O paxaro está no niño.
+La golondrina llega en primavera. = A anduriña chega na primavera. | A anduriña chega en primavera.
+
+## Insectos e bechos
+Hay una araña en la pared. = Hai unha araña na parede.
+La abeja está en la flor. = A abella está na flor.
+Odio los mosquitos. = Odio os mosquitos.
+
+# A roupa
+## A roupa de cada día
+Me pongo el abrigo. = Póñome o abrigo. | Poño o abrigo.
+Esta falda es muy bonita. = Esta saia é moi bonita.
+No encuentro mis zapatos. = Non atopo os meus zapatos. | Non encontro os meus zapatos.
+
+## Complementos e costura
+Olvidé el paraguas en casa. = Esquecín o paraugas na casa. | Esquecín o paraugas en casa.
+Necesito aguja e hilo. = Necesito agulla e fío.
+Llevo las gafas en la mochila. = Levo as lentes na mochila.
+
+# Na escola
+## A aula
+El profesor escribe en la pizarra. = O profesor escribe no encerado.
+Mañana tengo examen. = Mañá teño exame.
+¿Me dejas un bolígrafo? = Déixasme un bolígrafo?
+
+## As materias
+Me gustan mucho las matemáticas. = Gústanme moito as matemáticas.
+Hoy tenemos clase de música. = Hoxe temos clase de música.
+No sé la respuesta. = Non sei a resposta.
+
+## Estudos superiores
+Estudio en la universidad. = Estudo na universidade.
+Saqué una buena nota. = Saquei unha boa nota.
+Voy a la biblioteca. = Vou á biblioteca.
+
+# Adxectivos do día a día
+## Opostos básicos
+Este examen es muy fácil. = Este exame é moi doado. | Este exame é moi fácil.
+Mi coche es viejo pero bueno. = O meu coche é vello pero bo.
+El camino es largo. = O camiño é longo.
+
+## Máis opostos
+La botella está vacía. = A botella está baleira.
+La tienda está cerrada. = A tenda está pechada.
+El hospital está cerca. = O hospital está preto.
+
+## Carácter e persoas
+Tu hermano es muy simpático. = O teu irmán é moi simpático.
+No seas tonto. = Non sexas parvo.
+Ella es muy trabajadora. = Ela é moi traballadora.
+
+# A cidade
+## Lugares da cidade
+La farmacia está en la plaza. = A farmacia está na praza.
+Vamos al cine esta tarde. = Imos ao cine esta tarde.
+El museo está cerca del puente. = O museo está preto da ponte.
+
+## Orientarse
+Gira a la derecha. = Xira á dereita. | Vira á dereita.
+El banco está enfrente de la iglesia. = O banco está enfronte da igrexa.
+Sigue recto hasta la esquina. = Segue recto ata a esquina.
+
+## Transportes
+Voy al trabajo en bicicleta. = Vou ao traballo en bicicleta.
+El tren llega a las nueve. = O tren chega ás nove.
+Compré el billete de autobús. = Merquei o billete de autobús. | Comprei o billete de autobús.
+
+# O corpo por dentro e por fóra
+## A cabeza e o corpo
+Me duele la cabeza. = Dóeme a cabeza.
+Lávate las manos. = Lava as mans. | Lávate as mans.
+Tengo los ojos azules. = Teño os ollos azuis.
+
+## Partes menos habituais
+Me duele el codo. = Dóeme o cóbado.
+Tiene la piel muy blanca. = Ten a pel moi branca.
+Él tiene barba. = El ten barba.
+
+## Órganos e fluídos
+El corazón es un músculo. = O corazón é un músculo.
+Tenía lágrimas en los ojos. = Tiña bágoas nos ollos.
+El cerebro controla el cuerpo. = O cerebro controla o corpo.
+
+# A saúde
+## No médico
+Tengo fiebre y tos. = Teño febre e tose.
+Mañana tengo cita con el médico. = Mañá teño cita co médico.
+La enfermera es muy amable. = A enfermeira é moi amable.
+
+## Síntomas e remedios
+Tengo mucho sueño. = Teño moito sono.
+Necesito una tirita. = Necesito un apósito.
+Mi hermana está embarazada. = A miña irmá está embarazada.
+
+# As emocións
+## Como me sinto
+Estoy muy cansado. = Estou moi canso.
+Tengo miedo de la tormenta. = Teño medo da treboada.
+Mi madre está contenta. = A miña nai está contenta.
+
+## Sentimentos profundos
+Siento nostalgia de Galicia. = Sinto morriña de Galicia. | Teño morriña de Galicia.
+Dame un abrazo. = Dáme unha aperta.
+La amistad es muy importante. = A amizade é moi importante.
+
+# As profesións
+## Traballos coñecidos
+Mi padre es panadero. = O meu pai é panadeiro.
+El bombero apaga el fuego. = O bombeiro apaga o lume.
+Quiero ser periodista. = Quero ser xornalista.
+
+## Oficios manuais
+El fontanero viene mañana. = O fontaneiro vén mañá.
+Mi abuelo era marinero. = O meu avó era mariñeiro.
+El carpintero trabaja con madera. = O carpinteiro traballa con madeira.
+
+## Na oficina
+Hoy tengo una reunión con mi jefa. = Hoxe teño unha reunión coa miña xefa.
+El sueldo es bajo. = O soldo é baixo.
+Mañana hay huelga. = Mañá hai folga.
+
+# O tempo que fai
+## Que tempo fai?
+Hoy llueve mucho. = Hoxe chove moito.
+Hace mucho viento. = Fai moito vento. | Vai moito vento.
+El cielo está nublado. = O ceo está nubrado.
+
+## Fenómenos e matices
+Cae una llovizna fina. = Cae un orballo fino.
+Anoche hubo una helada. = Onte á noite houbo unha xeada. | Onte pola noite houbo unha xeada.
+La temperatura es de diez grados. = A temperatura é de dez graos.
+
+# A natureza
+## A paisaxe
+Vamos a la playa. = Imos á praia.
+El río pasa por el valle. = O río pasa polo val.
+Hay una fuente en el monte. = Hai unha fonte no monte.
+
+## O relevo en detalle
+La cascada es muy alta. = A fervenza é moi alta.
+Subimos a la cumbre. = Subimos ao cume. | Subimos ata o cume.
+Paseamos por la orilla del río. = Paseamos pola beira do río.
+
+## Árbores e plantas
+El roble es un árbol muy viejo. = O carballo é unha árbore moi vella.
+Las hojas caen en otoño. = As follas caen no outono. | As follas caen en outono.
+Planté una semilla. = Plantei unha semente.
+
+## Flores e xardín
+Te traigo una rosa. = Tráioche unha rosa.
+Las camelias florecen en invierno. = As camelias florecen no inverno. | As camelias florecen en inverno.
+Cuidado con las ortigas. = Coidado coas estrugas.
+
+# De compras
+## Na tenda
+¿Cuánto cuesta? = Canto custa?
+Es muy caro. = É moi caro.
+¿Puedo pagar con tarjeta? = Podo pagar con tarxeta?
+
+## Tendas e medidas
+Voy a la panadería. = Vou á panadaría.
+Quiero un kilo de tomates. = Quero un quilo de tomates.
+La librería está cerrada. = A librería está pechada.
+
+# Tempo libre
+## Afeccións
+Me gusta jugar al fútbol. = Gústame xogar ao fútbol.
+Vamos al concierto. = Imos ao concerto.
+Esta película es muy divertida. = Esta película é moi divertida.
+
+## Deportes e competición
+Ganamos el partido. = Gañamos o partido.
+El entrenador está contento. = O adestrador está contento.
+¿Juegas al ajedrez? = Xogas ao xadrez?
+
+## Música e festa galega
+Mi abuelo toca la gaita. = O meu avó toca a gaita.
+Esta noche hay verbena. = Esta noite hai verbena.
+Vamos a la romería. = Imos á romaría.
+
+# Viaxes
+## Preparar a viaxe
+No olvides el pasaporte. = Non esquezas o pasaporte.
+El avión tiene retraso. = O avión ten atraso.
+La salida está a la izquierda. = A saída está á esquerda.
+
+## En ruta
+Hay un atasco en el túnel. = Hai un atasco no túnel.
+Ponte el cinturón de seguridad. = Pon o cinto de seguridade. | Ponte o cinto de seguridade.
+Me pusieron una multa. = Puxéronme unha multa.
+
+# O mar
+## Na costa
+La marea está alta. = A marea está alta.
+El barco está en el muelle. = O barco está no peirao.
+Las olas son muy grandes. = As ondas son moi grandes.
+
+## Peixes e mariscos
+Me encanta el pulpo. = Encántame o polbo.
+Compramos sardinas en la lonja. = Mercamos sardiñas na lonxa. | Compramos sardiñas na lonxa.
+Los mejillones están muy ricos. = Os mexillóns están moi ricos.
+
+# O campo
+## A vida rural
+Mi abuela tiene una huerta. = A miña avoa ten unha horta.
+El hórreo está al lado de la casa. = O hórreo está ao lado da casa.
+La vendimia es en septiembre. = A vendima é en setembro.
+
+## Ferramentas
+Necesito el martillo y los clavos. = Necesito o martelo e os cravos.
+Trae la escalera de mano. = Trae a escada.
+Mi tío tiene un tractor nuevo. = O meu tío ten un tractor novo.
+
+# Tecnoloxía
+## En internet
+Olvidé la contraseña. = Esquecín o contrasinal.
+Mándame el enlace. = Mándame a ligazón. | Envíame a ligazón.
+Necesito el cargador del móvil. = Necesito o cargador do móbil.
+
+## Ciencia e máquinas
+El robot funciona con electricidad. = O robot funciona con electricidade.
+La batería está casi vacía. = A batería está case baleira.
+Hay un experimento en el laboratorio. = Hai un experimento no laboratorio.
+
+# Sociedade
+## Política
+Mañana hay elecciones. = Mañá hai eleccións.
+Queremos paz y libertad. = Queremos paz e liberdade.
+El alcalde vive en mi calle. = O alcalde vive na miña rúa.
+
+## Xustiza
+Siempre digo la verdad. = Sempre digo a verdade.
+El ladrón está en la cárcel. = O ladrón está no cárcere.
+Es un secreto. = É un segredo.
+
+## Economía
+Tengo que pagar la factura. = Teño que pagar a factura.
+La fábrica cerró. = A fábrica pechou.
+Los impuestos son muy altos. = Os impostos son moi altos.
+
+# Arte e letras
+## Literatura
+Rosalía es mi poeta favorita. = Rosalía é a miña poeta favorita.
+Leo un capítulo cada noche. = Leo un capítulo cada noite.
+Me sé muchos refranes. = Sei moitos refráns.
+
+## Arte e patrimonio
+La catedral tiene dos torres. = A catedral ten dúas torres.
+Vamos a ver la exposición. = Imos ver a exposición.
+El castillo está en lo alto del monte. = O castelo está no alto do monte.
+
+# Ideas abstractas
+## Pensar e decidir
+Tengo una idea. = Teño unha idea.
+No hay problema. = Non hai problema.
+Es tu decisión. = É a túa decisión.
+
+## Conceptos para matizar
+Necesito tu ayuda. = Necesito a túa axuda.
+Me gusta el silencio. = Gústame o silencio.
+Ten cuidado, hay peligro. = Ten coidado, hai perigo.
+
+# Palabras enxebres
+## Moi nosas
+Me gusta este rincón. = Gústame este recuncho.
+No me cuentes chismes. = Non me contes rexoubas.
+Es una broma. = É unha leria.
+
+## Cousas que se oen na casa
+Esta noche hacemos una queimada. = Esta noite facemos unha queimada.
+Echa leña al fuego. = Bota leña ao lume.
+Voy a dormir la siesta. = Vou durmir a sesta.
+
+## Falsos amigos co castelán
+Mi novio tiene un perro. = O meu mozo ten un can.
+El ratón se comió el queso. = O rato comeu o queixo.
+Gracias por el regalo. = Grazas polo agasallo.
+
+## Palabras para lucirse
+Me dio un escalofrío. = Deume un calafrío.
+Tengo hipo. = Teño salouco.
+Vimos el ocaso desde la playa. = Vimos o solpor dende a praia. | Vimos o solpor desde a praia.
